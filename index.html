@@ -119,7 +119,12 @@ window.stopMusic = function() {
     window.currentMusic = "";
     window.bgMusic.pause();
     window.bgMusic.currentTime = 0;
-};</script><tw-tag name="header" color="blue"></tw-tag><tw-passagedata pid="1" name="Untitled Passage 1" tags="header" position="100,300" size="100,100">&lt;audio id=&quot;bgMusic&quot; loop&gt;&lt;/audio&gt;\
+};
+
+
+document.addEventListener("click", function() {
+    window.changeMusic("music/theme.mp3");
+}, { once: true });</script><tw-tag name="header" color="blue"></tw-tag><tw-passagedata pid="1" name="Untitled Passage 1" tags="header" position="100,300" size="100,100">&lt;audio id=&quot;bgMusic&quot; loop&gt;&lt;/audio&gt;\
 &lt;script&gt;
 changeMusic(&quot;https://file.garden/aa3tqSVr8AwFRk0g/undertale_083.%20Here%20We%20Are.mp3&quot;);
 &lt;/script&gt;\
