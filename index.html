@@ -26,7 +26,7 @@ body, tw-story {
 }
 
 tw-story {
-    font-size: 14px;
+    font-size: 18px;
 }
 
 tw-passage {
@@ -106,13 +106,19 @@ window.bgMusic.volume = 0.5;
 window.currentMusic = "";
 
 window.changeMusic = function(url) {
-    if (!url || window.currentMusic === url) {
+    if (!url || (window.currentMusic === url && !window.bgMusic.paused)) {
         return;
     }
 
-    window.currentMusic = url;
     window.bgMusic.src = url;
-    window.bgMusic.play().catch(function() {});
+    var p = window.bgMusic.play();
+    if (p) {
+        p.then(function() {
+            window.currentMusic = url;
+        }).catch(function(err) {
+            alert("Музыка не запустилась: " + err);
+        });
+    }
 };
 
 window.stopMusic = function() {
@@ -121,10 +127,18 @@ window.stopMusic = function() {
     window.bgMusic.currentTime = 0;
 };
 
-
-document.addEventListener("click", function() {
+function startMusicOnGesture() {
     window.changeMusic("music/theme.mp3");
-}, { once: true });</script><tw-tag name="header" color="blue"></tw-tag><tw-passagedata pid="1" name="Untitled Passage 1" tags="header" position="100,300" size="100,100">&lt;audio id=&quot;bgMusic&quot; loop&gt;&lt;/audio&gt;\
+    if (!window.bgMusic.paused) {
+        ["click", "touchend", "pointerdown", "keydown"].forEach(function(ev) {
+            document.removeEventListener(ev, startMusicOnGesture, true);
+        });
+    }
+}
+
+["click", "touchend", "pointerdown", "keydown"].forEach(function(ev) {
+    document.addEventListener(ev, startMusicOnGesture, true);
+});</script><tw-tag name="header" color="blue"></tw-tag><tw-passagedata pid="1" name="Untitled Passage 1" tags="header" position="100,300" size="100,100">&lt;audio id=&quot;bgMusic&quot; loop&gt;&lt;/audio&gt;\
 &lt;script&gt;
 changeMusic(&quot;https://file.garden/aa3tqSVr8AwFRk0g/undertale_083.%20Here%20We%20Are.mp3&quot;);
 &lt;/script&gt;\
