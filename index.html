@@ -115,9 +115,7 @@ window.changeMusic = function(url) {
     if (p) {
         p.then(function() {
             window.currentMusic = url;
-        }).catch(function(err) {
-            alert("Музыка не запустилась: " + err);
-        });
+        }).catch(function() {});
     }
 };
 
@@ -128,7 +126,7 @@ window.stopMusic = function() {
 };
 
 function startMusicOnGesture() {
-    window.changeMusic("music/theme.mp3");
+    window.changeMusic("https://file.garden/aa3tqSVr8AwFRk0g/undertale_083.%20Here%20We%20Are.mp3");
     if (!window.bgMusic.paused) {
         ["click", "touchend", "pointerdown", "keydown"].forEach(function(ev) {
             document.removeEventListener(ev, startMusicOnGesture, true);
